@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary 
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:PoliciesApp">
+
+    <!-- FONT STYLES -->
+    <Style x:Key="PageTitleStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="30" />
+        <Setter Property="TextColor" Value="#333" />
+    </Style>
+
+    <Style x:Key="MenuButtonTextStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="18" />
+        <Setter Property="TextColor" Value="#444" />
+    </Style>
+
+    <Style x:Key="MenuButtonSubtitleTextStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoRegular" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="#666" />
+    </Style>
+
+    <Style x:Key="SecondaryButtonTextStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="18" />
+    </Style>
+
+    <Style x:Key="TertiaryButtonTextStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="TextColor" Value="#555" />
+    </Style>
+
+    <Style x:Key="AccordionTitleStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoMedium" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="#333" />
+    </Style>
+
+    <Style x:Key="AccordionContentStyle" TargetType="Label">
+        <Setter Property="FontFamily" Value="RobotoLight" />
+        <Setter Property="FontSize" Value="16" />
+        <Setter Property="TextColor" Value="#555" />
+    </Style>
+
+    <!-- NEUMORPHIC VIEW CONTROL TEMPLATE -->
+    <ControlTemplate x:Key="NeumorphicViewTemplate">
+        <Grid>
+            <!-- Dark Shadow -->
+            <RoundRectangle Fill="{AppThemeBinding Light=#D1D9E6, Dark=#2A2E35}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Margin="2"/>
+
+            <!-- Light Shadow -->
+            <RoundRectangle Fill="{AppThemeBinding Light=#FFFFFF, Dark=#494E57}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            Margin="2"
+                            TranslationX="-2"
+                            TranslationY="-2"/>
+
+            <!-- Main Content Layer -->
+            <RoundRectangle Fill="{AppThemeBinding Light=#F0F3F8, Dark=#3A3F47}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                <RoundRectangle.Shadow>
+                    <Shadow Brush="#000000" Opacity="0.1" Radius="15" Offset="5,5" />
+                </RoundRectangle.Shadow>
+            </RoundRectangle>
+
+            <!-- Content -->
+            <ContentPresenter Padding="{TemplateBinding InnerPadding}" />
+
+            <!-- VSM for Pressed Animation -->
+            <VisualStateManager.VisualStateGroups>
+                <VisualStateGroup Name="CommonStates">
+                    <VisualState Name="Normal">
+                        <VisualState.Setters>
+                            <Setter Property="Scale" Value="1.0" />
+                        </VisualState.Setters>
+                    </VisualState>
+                    <VisualState Name="Pressed">
+                        <VisualState.Setters>
+                            <Setter Property="Scale" Value="0.97" />
+                        </VisualState.Setters>
+                    </VisualState>
+                </VisualStateGroup>
+            </VisualStateManager.VisualStateGroups>
+        </Grid>
+    </ControlTemplate>
+
+    <!-- STYLE FOR NEUMORPHIC VIEW -->
+    <Style TargetType="local:NeumorphicView">
+        <Setter Property="ControlTemplate" Value="{StaticResource NeumorphicViewTemplate}" />
+        <Setter Property="MinimumHeightRequest" Value="60" />
+    </Style>
+
+</ResourceDictionary>

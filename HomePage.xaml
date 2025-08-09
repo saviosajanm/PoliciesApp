@@ -1,0 +1,99 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PoliciesApp.HomePage"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+
+    <Grid Padding="15,30,15,15"
+          RowSpacing="8"
+          RowDefinitions="Auto, Auto, *, Auto, Auto">
+
+        <!-- Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <VerticalStackLayout Spacing="0" VerticalOptions="Center">
+                <Label Text="Company" Style="{StaticResource Title}"/>
+                <Label Text="We are a company" Style="{StaticResource MenuButtonSubtitle}" Margin="10,2,0,0"/>
+            </VerticalStackLayout>
+
+            <ContentView Grid.Column="1"
+                         Style="{StaticResource NeumorphicIconButton}"
+                         HorizontalOptions="End"
+                         VerticalOptions="Center">
+                <Image Source="icon_translate.png"
+                       Aspect="AspectFit"
+                       VerticalOptions="Center"
+                       HorizontalOptions="Center"/>
+            </ContentView>
+        </Grid>
+
+        <!-- Section Title -->
+        <Label Grid.Row="1" Text="Choose your power" Style="{StaticResource SecondaryButtonTitle}" Margin="0,5,0,0"/>
+
+        <!-- Main Buttons -->
+        <Grid Grid.Row="2" ColumnDefinitions="*,*" RowDefinitions="*,*" ColumnSpacing="8" RowSpacing="8">
+            <ContentView Grid.Column="0" Grid.Row="0" Style="{StaticResource NeumorphicViewStyle}" Padding="15">
+                <ContentView.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="DashMyPolicies_Click"/>
+                </ContentView.GestureRecognizers>
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="icon_mypolicies.png" HeightRequest="60" HorizontalOptions="Start"/>
+                    <Label Text="My Policies" Style="{StaticResource MenuButtonTitle}"/>
+                    <Label Text="Policies that meets your needs" Style="{StaticResource MenuButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+
+            <ContentView Grid.Column="1" Grid.Row="0" Style="{StaticResource NeumorphicViewStyle}" Padding="15">
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="icon_claims.png" HeightRequest="60" HorizontalOptions="Start"/>
+                    <Label Text="Your Claims" Style="{StaticResource MenuButtonTitle}"/>
+                    <Label Text="Your claims and details" Style="{StaticResource MenuButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+
+            <ContentView Grid.Column="0" Grid.Row="1" Style="{StaticResource NeumorphicViewStyle}" Padding="15">
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="icon_quote.png" HeightRequest="60" HorizontalOptions="Start"/>
+                    <Label Text="Get a Quote" Style="{StaticResource MenuButtonTitle}"/>
+                    <Label Text="Reach out to our executives" Style="{StaticResource MenuButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+
+            <ContentView Grid.Column="1" Grid.Row="1" Style="{StaticResource NeumorphicViewStyle}" Padding="15">
+                <VerticalStackLayout Spacing="10" VerticalOptions="Center">
+                    <Image Source="icon_mobilepay.png" HeightRequest="60" HorizontalOptions="Start"/>
+                    <Label Text="Mobile Pay" Style="{StaticResource MenuButtonTitle}"/>
+                    <Label Text="Stay Healthy Live Long!" Style="{StaticResource MenuButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+        </Grid>
+
+        <!-- Get Assistance Button -->
+        <ContentView Grid.Row="3" Style="{StaticResource NeumorphicViewStyle}" Padding="12" Margin="0,5">
+            <HorizontalStackLayout Spacing="15" HorizontalOptions="Center">
+                <Image Source="icon_assistance.png" HeightRequest="38"/>
+                <Label Text="Get Assistance from Experts" Style="{StaticResource SecondaryButtonTitle}" VerticalOptions="Center"/>
+            </HorizontalStackLayout>
+        </ContentView>
+
+        <!-- Bottom Buttons -->
+        <Grid Grid.Row="4" ColumnDefinitions="1.2*, 1.2*, 1.6*" ColumnSpacing="6">
+            <ContentView Grid.Column="0" Style="{StaticResource NeumorphicViewStyle}" Padding="8">
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Image Source="icon_support.png" HeightRequest="32"/>
+                    <Label Text="Support" Style="{StaticResource SecondaryButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+            <ContentView Grid.Column="1" Style="{StaticResource NeumorphicViewStyle}" Padding="8">
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Image Source="icon_documents.png" HeightRequest="32"/>
+                    <Label Text="Documents" Style="{StaticResource SecondaryButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+            <ContentView Grid.Column="2" Style="{StaticResource NeumorphicViewStyle}" Padding="8">
+                <VerticalStackLayout Spacing="3" HorizontalOptions="Center" VerticalOptions="Center">
+                    <Image Source="icon_product.png" HeightRequest="32"/>
+                    <Label Text="Products" Style="{StaticResource SecondaryButtonSubtitle}"/>
+                </VerticalStackLayout>
+            </ContentView>
+        </Grid>
+    </Grid>
+</ContentPage>

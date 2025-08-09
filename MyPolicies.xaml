@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:PoliciesApp"
+             x:Class="PoliciesApp.MyPolicies"
+             BackgroundColor="{StaticResource PageBackgroundColor}">
+    <ContentPage.BindingContext>
+        <local:MainViewModel/>
+    </ContentPage.BindingContext>
+    <Grid RowDefinitions="Auto, *">
+        <!-- Header with Back Arrow on top, Title below -->
+        <VerticalStackLayout Grid.Row="0" Padding="20,20,20,15" Spacing="15">
+            <ImageButton Source="icon_back_arrow.png"
+                         Clicked="TitleViewBcakButton_Click"
+                         HeightRequest="48"
+                         WidthRequest="48"
+                         Padding="12"
+                         CornerRadius="24"
+                         BackgroundColor="Transparent"
+                         HorizontalOptions="Start"/>
+
+            <Label Text="My Policies"
+                   Style="{StaticResource Title}"
+                   HorizontalOptions="Start"/>
+        </VerticalStackLayout>
+
+        <!--
+        IMPROVEMENT:
+        - Added x:DataType to the DataTemplate for compiled bindings and better performance.
+        -->
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Policies}" SelectionMode="None" Margin="10,0,10,10">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="local:Policies">
+                    <ContentView Margin="15,10" Style="{StaticResource NeumorphicViewStyle}" Padding="0">
+                        <ContentView.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Policy_Tapped" CommandParameter="{Binding .}"/>
+                        </ContentView.GestureRecognizers>
+                        <VerticalStackLayout>
+                            <Grid ColumnDefinitions="Auto, *, Auto" Padding="20, 15" ColumnSpacing="20">
+                                <Image Source="{Binding Icon}" WidthRequest="40" HeightRequest="40" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="{Binding Title}" Style="{StaticResource AccordionTitle}"/>
+                                <Image Grid.Column="2" WidthRequest="24" HeightRequest="24" VerticalOptions="Center">
+                                    <Image.Style>
+                                        <Style TargetType="Image">
+                                            <Setter Property="Source" Value="icon_arrow_down_blue.png"/>
+                                            <Style.Triggers>
+                                                <DataTrigger TargetType="Image" Binding="{Binding IsVisible}" Value="True">
+                                                    <Setter Property="Source" Value="icon_arrow_up_blue.png"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </Image.Style>
+                                </Image>
+                            </Grid>
+                            <BoxView HeightRequest="1" Color="{StaticResource NeumorphicDarkShadow}" IsVisible="{Binding IsVisible}" Margin="20,0"/>
+                            <VerticalStackLayout BindableLayout.ItemsSource="{Binding SubItems}" IsVisible="{Binding IsVisible}" Padding="20,15,20,20" Spacing="15">
+                                <BindableLayout.ItemTemplate>
+                                    <!-- IMPROVEMENT: Added x:DataType here as well for the inner list. -->
+                                    <DataTemplate x:DataType="x:String">
+                                        <Grid ColumnDefinitions="*, Auto">
+                                            <Label Text="{Binding .}" Style="{StaticResource AccordionContent}"/>
+                                            <Image Grid.Column="1" Source="icon_arrow_right_blue.png" HeightRequest="20" WidthRequest="20"/>
+                                        </Grid>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </ContentView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>
